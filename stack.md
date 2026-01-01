@@ -14,6 +14,8 @@ A stack is a linear data structure that follows the principle of **Last In First
 
 ## Implementation
 
+### Python
+
 ```python
 class Stack():
     def __init__(self):
@@ -44,4 +46,48 @@ stack.pop()
 print(stack.get_stack())
 
 print(stack.peek())
+```
+
+```go
+package main
+
+import "fmt"
+
+var items []string
+
+func push(item string) {
+    items = append(items, item)
+}
+
+func pop() string {
+    if len(items) == 0 {
+        return ""
+    }
+
+    n := len(items) - 1
+    top := items[n]
+    items[n] = ""
+    items = items[:n]
+    return top
+}
+
+func peek() string {
+    if len(items) == 0 {
+        return ""
+    }
+
+    n := len(items) - 1
+    return items[n]
+}
+
+func main() {
+    push("A")
+    push("B")
+    fmt.Printf("%v\n", items)
+
+    fmt.Printf("%v\n", pop())
+    fmt.Printf("%v\n", items)
+
+    fmt.Println(peek())
+}
 ```
